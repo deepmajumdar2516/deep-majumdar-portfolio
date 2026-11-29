@@ -1,14 +1,16 @@
 import { useState, useRef, useEffect } from 'react'
 import { getChatbotReply } from '../utils/chatbotResponses'
 
-const WELCOME = {
-  role: 'bot',
-  text: "Hi! I'm Deep's FAQ assistant. Ask about projects, skills, internship, or contact.",
-}
+export default function Chatbot({ portfolioData, customRules = [] }) {
+  const firstName = (portfolioData?.profile?.full_name || 'Deep').split(' ')[0]
 
-export default function Chatbot() {
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([WELCOME])
+  const [messages, setMessages] = useState([
+    {
+      role: 'bot',
+      text: `Hi! I'm ${firstName}'s portfolio assistant. Ask about projects, skills, experience, resume, or contact info.`,
+    },
+  ])
   const [input, setInput] = useState('')
   const endRef = useRef(null)
 
@@ -20,16 +22,17 @@ export default function Chatbot() {
     e.preventDefault()
     const text = input.trim()
     if (!text) return
-    setMessages((m) => [...m, { role: 'user', text }, { role: 'bot', text: getChatbotReply(text) }])
+    const reply = getChatbotReply(text, portfolioData, customRules)
+    setMessages((m) => [...m, { role: 'user', text }, { role: 'bot', text: reply }])
     setInput('')
   }
 
   return (
     <div className={`chatbot ${open ? 'chatbot--open' : ''}`}>
       {open && (
-        <div className="chatbot-panel" role="dialog" aria-label="Portfolio chatbot">
+        <div className="chatbot-panel" role="dialog" aria-label="Portfolio assistant">
           <div className="chatbot-header">
-            <span>Ask Deep&apos;s Portfolio</span>
+            <span>Ask {firstName}&apos;s Portfolio</span>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat">
               ×
             </button>
@@ -47,7 +50,7 @@ export default function Chatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about projects, resume..."
+              placeholder="Ask about projects, skills, resume..."
               aria-label="Chat message"
             />
             <button type="submit">Send</button>

@@ -1,19 +1,5 @@
-import { useEffect, useState } from 'react'
-
-const STORAGE_KEY = 'portfolio-theme'
+import { useThemeContext } from '../contexts/ThemeContext'
 
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'dark'
-    return localStorage.getItem(STORAGE_KEY) || 'dark'
-  })
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
-
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
-
-  return { theme, toggleTheme, isDark: theme === 'dark' }
+  return useThemeContext()
 }

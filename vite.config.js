@@ -1,7 +1,7 @@
-﻿import { defineConfig } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/deep-majumdar-portfolio/',
+  base: process.env.VITE_BASE_PATH || '/deep-majumdar-portfolio/',
   plugins: [react()],
 })

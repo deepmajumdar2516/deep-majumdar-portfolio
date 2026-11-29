@@ -1,25 +1,43 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { getPlaceholderProjectImage, resolveAssetUrl } from '../utils/assets'
 
-export default function ImageCarousel({ images, altPrefix = 'Screenshot' }) {
+export default function ImageCarousel({ images = [], altPrefix = 'Screenshot' }) {
   const [index, setIndex] = useState(0)
-  if (!images?.length) return null
+  const [failedSrcs, setFailedSrcs] = useState({})
 
-  const prev = () => setIndex((i) => (i === 0 ? images.length - 1 : i - 1))
-  const next = () => setIndex((i) => (i === images.length - 1 ? 0 : i + 1))
+  useEffect(() => {
+    setIndex(0)
+    setFailedSrcs({})
+  }, [images])
+
+  const list = images?.length ? images : [getPlaceholderProjectImage()]
+  const currentRaw = list[index] || list[0]
+  const currentResolved = failedSrcs[currentRaw]
+    ? getPlaceholderProjectImage()
+    : resolveAssetUrl(currentRaw, getPlaceholderProjectImage())
+
+  const prev = () => setIndex((i) => (i === 0 ? list.length - 1 : i - 1))
+  const next = () => setIndex((i) => (i === list.length - 1 ? 0 : i + 1))
 
   return (
     <div className="carousel">
-      <img src={images[index]} alt={`${altPrefix} ${index + 1}`} className="carousel-img" />
-      {images.length > 1 && (
+      <img
+        src={currentResolved}
+        alt={`${altPrefix} ${index + 1}`}
+        className="carousel-img"
+        loading="lazy"
+        onError={() => setFailedSrcs((prevMap) => ({ ...prevMap, [currentRaw]: true }))}
+      />
+      {list.length > 1 && (
         <>
-          <button type="button" className="carousel-btn carousel-btn--prev" onClick={prev} aria-label="Previous">
+          <button type="button" className="carousel-btn carousel-btn--prev" onClick={prev} aria-label="Previous image">
             ‹
           </button>
-          <button type="button" className="carousel-btn carousel-btn--next" onClick={next} aria-label="Next">
+          <button type="button" className="carousel-btn carousel-btn--next" onClick={next} aria-label="Next image">
             ›
           </button>
           <div className="carousel-dots">
-            {images.map((_, i) => (
+            {list.map((_, i) => (
               <button
                 key={i}
                 type="button"

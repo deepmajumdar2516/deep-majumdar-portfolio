@@ -1,0 +1,15 @@
+export const DEFAULT_SECTIONS = [
+  { id: 'home', label: 'Home', title: 'Hero', description: 'Hero introduction and quick actions', enabled: true, order: 0 },
+  { id: 'about', label: 'About', title: 'About Me', description: 'Background, goals, and focus areas', enabled: true, order: 1 },
+  { id: 'education', label: 'Education', title: 'Education', description: 'Academic background', enabled: true, order: 2 },
+  { id: 'skills', label: 'Skills', title: 'Skills', description: 'Technical proficiency by category', enabled: true, order: 3 },
+  { id: 'projects', label: 'Projects', title: 'Projects', description: 'Featured work, search, filter, and architecture details', enabled: true, order: 4 },
+  { id: 'internship', label: 'Experience', title: 'Experience & Internships', description: 'Industry experience, internships, and simulations', enabled: true, order: 5 },
+  { id: 'certifications', label: 'Certs', title: 'Certifications', description: 'Professional learning credentials', enabled: true, order: 6 },
+  { id: 'achievements', label: 'Awards', title: 'Achievements', description: 'Competitions and leadership', enabled: true, order: 7 },
+  { id: 'research', label: 'Research', title: 'Research & Publications', description: 'Papers, publications, and ongoing studies', enabled: true, order: 8 },
+  { id: 'blog', label: 'Blog', title: 'Blog & Articles', description: 'Technical writing, guides, and engineering notes', enabled: true, order: 9 },
+  { id: 'github-stats', label: 'GitHub', title: 'GitHub Stats', description: 'Live open-source contribution statistics', enabled: true, order: 10 },
+  { id: 'resume', label: 'Resume', title: 'Resume', description: 'View online or download PDF', enabled: true, order: 11 },
+  { id: 'contact', label: 'Contact', title: 'Contact', description: 'Get in touch directly or send a message', enabled: true, order: 12 },
+]

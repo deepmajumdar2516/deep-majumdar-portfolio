@@ -28,15 +28,14 @@
     ]
   },
   {
-  "category": "Core Concepts",
-  "items": [
-    { "name": "Data Structures" },
-    { "name": "Algorithms" },
-    { "name": "Object-Oriented Programming" },
-    { "name": "DBMS" },
-    { "name": "Computer Networks" },
-    { "name": "Operating Systems" }
-  ]
+    "category": "Core Concepts",
+    "items": [
+      { "name": "Data Structures" },
+      { "name": "Algorithms" },
+      { "name": "Object-Oriented Programming" },
+      { "name": "DBMS" },
+      { "name": "Operating Systems" }
+    ]
   },
   {
     "category": "Data Science & AI",
@@ -46,7 +45,6 @@
       { "name": "Computer Vision" },
       { "name": "Power Query" },
       { "name": "Power BI" }
-
     ]
   },
   {
@@ -72,12 +70,12 @@
     ]
   },
   {
-  "category": "Core Skills",
-  "items": [
-    { "name": "Problem Solving" },
-    { "name": "Analytical Thinking" },
-    { "name": "Communication" },
-    { "name": "Troubleshooting" }
-  ]
-}
+    "category": "Core Skills",
+    "items": [
+      { "name": "Problem Solving" },
+      { "name": "Analytical Thinking" },
+      { "name": "Communication" },
+      { "name": "Troubleshooting" }
+    ]
+  }
 ]
